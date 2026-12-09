@@ -2,13 +2,13 @@ import streamlit as st
 import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
-# change this with your username on huggingface
-MODEL_ID = "YOUR_USERNAME/luxury-car-review-sentiment"
+# model uploaded on my huggingface acount
+MODEL_ID = "alexianeft/luxury-car-review-sentiment"
 LABELS = ["negative", "neutral", "positive"]
 COLORS = {"negative": "red", "neutral": "gray", "positive": "green"}
 
 
-@st.cache_resource  # load the model only 1 time and not at each click
+@st.cache_resource  # load the model only 1 time and not at each click !!!!
 def load_model():
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
     model = AutoModelForSequenceClassification.from_pretrained(MODEL_ID).eval()
